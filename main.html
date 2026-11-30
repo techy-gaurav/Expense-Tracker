@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Ledger Pro | Personal Finance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="Ledger Pro home">
+        <span class="brand-mark">L</span>
+        <span><strong>ledger<span class="brand-pro">pro</span></strong><small>PERSONAL FINANCE</small></span>
+      </a>
+
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-link" href="#transactions"><span class="nav-icon">⇄</span> Transactions</a>
+        <a class="nav-link" href="#analytics"><span class="nav-icon">▥</span> Analytics</a>
+        <a class="nav-link" href="#budget"><span class="nav-icon">◎</span> Budget planner</a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-tip">
+        <div class="tip-spark">✦</div>
+        <strong>Small steps add up.</strong>
+        <p>Track your spending today to make smarter choices tomorrow.</p>
+      </div>
+      <div class="sidebar-footer"><span class="status-dot"></span> Your data stays on this device</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageBreadcrumb">Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="today-chip" id="todayLabel">Today</span>
+          <button class="icon-action" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">◐</button>
+          <button class="avatar" title="Local profile">G</button>
+        </div>
+      </header>
+
+      <section class="page-section" id="overview">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR FINANCIAL SNAPSHOT</p>
+            <h1>Good to see you<span class="wave">✦</span></h1>
+            <p class="subheading">Here’s what’s happening with your money.</p>
+          </div>
+          <button class="btn btn-primary" id="jumpToForm"><span>＋</span> Add transaction</button>
+        </div>
+
+        <div class="period-row">
+          <div><span class="live-dot"></span> <span id="periodText">Overview · This month</span></div>
+          <label class="month-picker-label" for="monthFilter">Showing
+            <select id="monthFilter" aria-label="Select month">
+              <option value="current">This month</option>
+              <option value="all">All time</option>
+              <option value="previous">Last month</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card balance-card">
+            <div class="stat-top"><span class="stat-icon purple-icon">₹</span><span class="stat-tag">NET BALANCE</span><span class="trend-pill" id="balanceStatus">● Live</span></div>
+            <div class="stat-value" id="balanceAmount">₹0.00</div>
+            <div class="stat-foot"><span>Income minus expenses</span><span class="mini-spark">↗</span></div>
+            <div class="balance-decoration"></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon green-icon">↗</span><span class="stat-tag">TOTAL INCOME</span><span class="stat-period">Selected period</span></div>
+            <div class="stat-value" id="totalIncome">₹0.00</div>
+            <div class="stat-foot"><span>Money received</span><span class="stat-arrow income-arrow">↑</span></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon red-icon">↘</span><span class="stat-tag">TOTAL EXPENSE</span><span class="stat-period">Selected period</span></div>
+            <div class="stat-value" id="totalExpense">₹0.00</div>
+            <div class="stat-foot"><span>Money spent</span><span class="stat-arrow expense-arrow">↓</span></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon blue-icon">▤</span><span class="stat-tag">TRANSACTIONS</span><span class="stat-period">Selected period</span></div>
+            <div class="stat-value" id="totalCount">0</div>
+            <div class="stat-foot"><span>Recorded entries</span><span class="stat-arrow">↗</span></div>
+          </article>
+        </div>
+
+        <div class="content-grid analytics-grid" id="analytics">
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><p class="eyebrow">CASH FLOW</p><h2>Income vs expenses</h2></div><span class="chart-legend"><i class="legend-income"></i> Income <i class="legend-expense"></i> Expense</span></div>
+            <div class="chart-area"><canvas id="monthlyChart" aria-label="Income and expense chart"></canvas></div>
+            <p class="chart-empty" id="monthlyChartEmpty">Add transactions to see your cash flow.</p>
+          </article>
+          <article class="panel chart-panel category-panel">
+            <div class="panel-heading"><div><p class="eyebrow">SPENDING HABITS</p><h2>Where it goes</h2></div><span class="subtle-badge">By category</span></div>
+            <div class="donut-wrap"><canvas id="categoryChart" aria-label="Expense categories chart"></canvas><div class="donut-center"><strong id="donutTotal">₹0</strong><span>Total spent</span></div></div>
+            <p class="chart-empty" id="categoryChartEmpty">Your category breakdown will appear here.</p>
+          </article>
+        </div>
+
+        <div class="content-grid lower-grid">
+          <article class="panel budget-panel" id="budget">
+            <div class="panel-heading"><div><p class="eyebrow">SPENDING CONTROL</p><h2>Monthly budget</h2></div><button class="text-button" id="editBudgetBtn">Edit budget ↗</button></div>
+            <div class="budget-main"><div><span class="muted-label">Monthly limit</span><strong id="budgetLimit">₹20,000</strong></div><div class="budget-spent"><span class="muted-label">Spent this month</span><strong id="budgetSpent">₹0</strong></div></div>
+            <div class="progress-track"><div class="progress-fill" id="budgetProgress"></div></div>
+            <div class="budget-foot"><span id="budgetPercent">0% used</span><span id="budgetRemaining">₹20,000 remaining</span></div>
+            <div class="budget-message" id="budgetMessage">You’re all set. Keep tracking your expenses.</div>
+          </article>
+          <article class="panel quick-panel" id="quickAdd">
+            <div class="panel-heading"><div><p class="eyebrow">QUICK ACTION</p><h2>Add an entry</h2></div><span class="quick-spark">✦</span></div>
+            <form id="txForm" novalidate>
+              <input type="hidden" id="txId">
+              <div class="type-switch" role="group" aria-label="Transaction type">
+                <button type="button" class="type-option active" data-type="expense">− Expense</button>
+                <button type="button" class="type-option" data-type="income">＋ Income</button>
+              </div>
+              <input type="hidden" id="type" value="expense">
+              <div class="field"><label for="description">Description</label><input type="text" id="description" placeholder="e.g. Coffee with friends" maxlength="70" required></div>
+              <div class="form-two-col">
+                <div class="field"><label for="amount">Amount (₹)</label><input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" required></div>
+                <div class="field"><label for="date">Date</label><input type="date" id="date" required></div>
+              </div>
+              <div class="field"><label for="category">Category</label><select id="category"><option>Food</option><option>Travel</option><option>Bills</option><option>Salary</option><option>Shopping</option><option>Health</option><option>Education</option><option>Entertainment</option><option>Other</option></select></div>
+              <p class="form-error" id="formError" role="alert"></p>
+              <div class="form-actions"><button class="btn btn-primary form-submit" type="submit" id="submitBtn">Save transaction <span>→</span></button><button class="btn btn-quiet" type="button" id="cancelEditBtn" hidden>Cancel</button></div>
+            </form>
+          </article>
+        </div>
+
+        <section class="panel transactions-panel" id="transactions">
+          <div class="panel-heading transaction-heading"><div><p class="eyebrow">YOUR ACTIVITY</p><h2>Recent transactions</h2><p class="panel-subtitle">A clear view of where your money moves.</p></div><button class="btn btn-outline" id="exportBtn">↓ Export CSV</button></div>
+          <div class="table-toolbar"><div class="search-box"><span>⌕</span><input type="search" id="filterSearch" placeholder="Search transactions..."></div><div class="filter-controls"><select id="filterType" aria-label="Filter by type"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expense</option></select><select id="filterCategory" aria-label="Filter by category"><option value="all">All categories</option></select></div></div>
+          <div class="table-wrap"><table class="transaction-table"><thead><tr><th>TRANSACTION</th><th>CATEGORY</th><th>DATE</th><th>TYPE</th><th class="amount-head">AMOUNT</th><th></th></tr></thead><tbody id="txBody"></tbody></table></div>
+          <div class="empty-state" id="listEmpty"><span class="empty-icon">↗</span><strong>No transactions yet</strong><p>Add your first income or expense to bring your dashboard to life.</p><button class="btn btn-primary" id="emptyAddBtn">Add first transaction</button></div>
+          <div class="table-bottom"><span id="entryCount">0 transactions</span><button class="text-button danger-text" id="clearAllBtn">Clear all data</button></div>
+        </section>
+
+        <footer class="app-footer"><span>✦ Ledger Pro</span><span>Made for mindful money habits · Data stored locally in your browser</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="budgetModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle">
+      <button class="modal-close" id="closeBudgetModal" aria-label="Close">×</button>
+      <p class="eyebrow">SPENDING GOAL</p><h2 id="budgetModalTitle">Set your monthly budget</h2><p class="modal-copy">Choose a realistic limit for your monthly expenses.</p>
+      <label for="budgetInput">Monthly budget (₹)</label><input type="number" id="budgetInput" min="1" step="100" placeholder="20000">
+      <p class="form-error" id="budgetError"></p><button class="btn btn-primary modal-save" id="saveBudgetBtn">Save budget</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+1.  What is a closure in JavaScript? Explain with a suitable example.
+
+A closure in JavaScript is created when an inner function remembers and
+can access variables from its outer function, even after the outer
+function has finished executing. Closures help preserve data and are
+commonly used for data privacy and function factories.
+
+Example:
+
+function createCounter() { let count = 0;
+
+    return function () {
+        count++;
+        return count;
+    };
+
+}
+
+const counter = createCounter();
+
+console.log(counter()); // 1 console.log(counter()); // 2
+console.log(counter()); // 3
+
+Explanation: The inner function remembers the variable count from
+createCounter(). Although createCounter() has finished executing, the
+inner function can still access and update count. This is a closure.
+
+2.  What is a Promise in JavaScript? Explain its different states.
+
+A Promise is an object in JavaScript that represents the eventual
+success or failure of an asynchronous operation. It allows us to handle
+results of operations such as fetching data from a server without
+blocking the rest of the program.
+
+A Promise has three states:
+
+1.  Pending: The operation is still in progress and has not completed.
+2.  Fulfilled: The operation has completed successfully. Its result is
+    available.
+3.  Rejected: The operation has failed. A reason or error is available.
+
+Example:
+
+const myPromise = new Promise((resolve, reject) => { let success = true;
+
+    if (success) {
+        resolve("Operation completed successfully");
+    } else {
+        reject("Operation failed");
+    }
+
+});
+
+myPromise .then(result => console.log(result)) .catch(error =>
+console.log(error));
+
+Explanation: The Promise starts in the pending state. Calling resolve()
+changes it to fulfilled, while calling reject() changes it to rejected.
+The then() method handles a fulfilled result, and catch() handles an
+error.
+
+3.  What is async/await in JavaScript? How does it simplify working with
+    Promises?
+
+async and await are JavaScript keywords used to write asynchronous code
+in a simpler and more readable way.
+
+-   The async keyword is used before a function declaration. It makes
+    the function return a Promise.
+-   The await keyword is used inside an async function to pause that
+    function’s execution until a Promise settles. It returns the
+    fulfilled value or throws the rejection reason.
+
+Example:
+
+function getData() { return new Promise((resolve) => { setTimeout(() =>
+{ resolve(“Data received”); }, 1000); }); }
+
+async function displayData() { try { const result = await getData();
+console.log(result); } catch (error) { console.log(error); } }
+
+displayData();
+
+Explanation: The await keyword waits for getData() to complete before
+assigning its result to result. This makes asynchronous code look
+similar to normal sequential code. try…catch can be used to handle
+errors. It improves readability and avoids deeply nested then()
+callbacks.
+
+4.  What is the Global Execution Context in JavaScript?
+
+The Global Execution Context (GEC) is the default execution environment
+created by JavaScript when a script starts running. It provides the
+environment in which global code is executed.
+
+The Global Execution Context mainly has two phases:
+
+1.  Creation Phase:
+    -   JavaScript creates the global scope.
+    -   Memory is allocated for variables and function declarations.
+    -   Variables declared with var are initially set to undefined,
+        while let and const are created but cannot be accessed before
+        initialization.
+    -   Function declarations are stored in memory.
+2.  Execution Phase:
+    -   JavaScript executes the code line by line.
+    -   Variables receive their assigned values.
+    -   Functions are called when required, creating their own function
+        execution contexts.
+
+The Global Execution Context also establishes the global object (such as
+window in a browser) and the value of this at the global level. In a
+browser’s classic script, this generally refers to window; in JavaScript
+modules, top-level this is undefined.
+
+5.  What is currying in JavaScript? Explain with an example.
+
+Currying is a technique in JavaScript in which a function that takes
+multiple arguments is transformed into a sequence of functions, each
+taking one argument at a time.
+
+Example:
+
+function add(a) { return function (b) { return function (c) { return a +
+b + c; }; }; }
+
+const result = add(10)(20)(30); console.log(result); // 60
+
+Explanation: The add() function takes the first argument and returns
+another function. The second function takes the next argument and
+returns a third function. The final function takes the last argument and
+calculates the sum.
+
+Currying makes functions reusable and allows us to create specialized
+functions by fixing some arguments in advance.
+
+6.  What is jQuery, and what is its significance in web development?
+
+jQuery is a fast, lightweight JavaScript library designed to simplify
+common JavaScript tasks. It provides an easy-to-use syntax for selecting
+HTML elements, handling events, changing webpage content, creating
+animations and making AJAX requests.
+
+Example:
+
+<!DOCTYPE html>
+jQuery Example
+Hello World!
+Click Me
+Significance of jQuery: - Simplifies HTML element selection and DOM
+manipulation. - Makes event handling easier. - Provides built-in effects
+and animations. - Simplifies AJAX requests for communicating with
+servers. - Helps handle some browser differences through a consistent
+API.
+
+Modern JavaScript provides many features that reduce the need for
+jQuery, but it is still used in some existing websites and projects.
+
+7.  What is a component in React? Explain its types.
+
+A component in React is an independent and reusable part of a user
+interface. A React application is generally built by combining multiple
+components. Each component can contain its own logic and can receive
+data through props.
+
+The two commonly taught types of React components are:
+
+1.  Functional Components: These are JavaScript functions that return
+    JSX to describe the user interface. They can use React Hooks, such
+    as useState and useEffect, to manage state and other React features.
+
+    Example:
+
+    function Welcome() { return
+
+    Welcome to React!
+
+    ; }
+
+2.  Class Components: These are ES6 classes that extend React.Component
+    and define a render() method that returns JSX. They can manage state
+    and use lifecycle methods.
+
+    Example:
+
+    class Welcome extends React.Component { render() { return
+
+    Welcome to React!
+
+    ; } }
+
+Functional components are generally preferred in modern React
+development because they are simpler and support Hooks. Class components
+are still supported and may be found in older React applications.
+
+8.  What is the Virtual DOM? How does it improve application
+    performance?
+
+The Virtual DOM is a lightweight, in-memory representation of the actual
+browser DOM. React uses it to keep track of the user interface.
+
+When a component’s state or props change, React creates an updated
+Virtual DOM representation and compares it with the previous one. This
+comparison process is commonly called diffing. React then determines the
+necessary changes and commits updates to the real DOM.
+
+How it helps: - It helps React identify which parts of the interface
+need updating. - It avoids unnecessarily rebuilding the entire DOM for
+every change. - It allows React to group and coordinate DOM updates
+efficiently. - It makes UI updates more predictable when used with
+React’s rendering system.
+
+The Virtual DOM does not automatically make every application faster.
+Performance depends on the application and how components are designed,
+but it helps React manage UI updates efficiently.
+
+9.  What is JSX? Why can browsers not understand it directly?
+
+JSX stands for JavaScript XML. It is a syntax extension for JavaScript
+that allows developers to write HTML-like markup inside JavaScript code.
+It is commonly used in React to describe the user interface.
+
+Example:
+
+function App() { const name = “Aawahan”;
+
+    return <h1>Hello, {name}!</h1>;
+
+}
+
+Explanation: JSX makes React code easier to read and write because the
+UI structure can be written in a familiar HTML-like form. JavaScript
+expressions can be included inside JSX using curly braces.
+
+Browsers cannot understand JSX directly because JSX is not standard
+JavaScript syntax. It must first be transformed into regular JavaScript
+by a compiler or build tool, such as Babel or a framework’s build
+system. The transformed code uses React APIs to create elements.
+
+10. What are props in React? Are they mutable or immutable?
+
+Props, short for properties, are read-only inputs passed from a parent
+component to a child component in React. They allow components to
+receive data and be reused with different values.
+
+Example:
+
+function Student(props) { return
+Name: {props.name}
+; }
+
+function App() { return ; }
+
+Explanation: In this example, the App component passes the value
+“Aawahan” to the Student component through the name prop. The Student
+component receives it through props.name and displays it.
+
+Props are immutable from the perspective of the receiving component. A
+child component should not directly modify its props. If the data needs
+to change, the parent component should update its state and pass the new
+value down through props.
